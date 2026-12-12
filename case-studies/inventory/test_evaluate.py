@@ -33,3 +33,8 @@ class InventoryEvaluationTests(unittest.TestCase):
         claims = {case: {"source": source, "values": dict(expected)} for case, (source, expected, _) in self.cases.items()}
         del claims["filter-variance"]["values"]["variance_percent"]
         self.assertEqual(grade(self.cases, {"claims": claims})[0]["completeness"], 2)
+
+    def test_unsupported_claim_requires_revision(self):
+        claims = {case: {"source": source, "values": dict(expected)} for case, (source, expected, _) in self.cases.items()}
+        claims["filter-variance"]["values"]["projected_loss"] = 50
+        self.assertEqual(grade(self.cases, {"claims": claims})[0]["accuracy"], 2)

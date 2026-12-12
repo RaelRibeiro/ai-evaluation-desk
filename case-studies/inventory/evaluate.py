@@ -67,11 +67,13 @@ def grade(cases, submission):
         observed = result["values"]
         if any(value is not None and type(value) not in (int, Decimal) for value in observed.values()):
             raise ValueError(f"Values for {case} must be numbers or null")
-        wrong = [key for key in expected if key in observed and expected[key] != observed[key]]
+        wrong = [key for key, value in observed.items() if key not in expected or expected[key] != value]
         missing = expected.keys() - observed.keys()
         completeness = 2 if missing else 5
         accuracy = 2 if wrong else (3 if missing else 5)
         citation = result.get("source")
+        if citation is not None and not isinstance(citation, str):
+            raise ValueError(f"Source for {case} must be a string")
         usability = 5 if citation == source else 2
         needs_revision = min(accuracy, completeness, usability) <= 2
         reviews.append({

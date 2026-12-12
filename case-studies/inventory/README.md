@@ -12,7 +12,7 @@ The [source workbook](artifacts/inventory.xlsx) contains fictitious inputs. The 
 
 ## Rubric
 
-- Accuracy is 5 when every supplied value agrees with the reference, 3 when values are only missing, and 2 when a supplied value is wrong.
+- Accuracy is 5 when every supplied value agrees with the reference, 3 when values are only missing, and 2 when a supplied value is wrong or the draft adds an unsupported metric.
 - Completeness is 5 when all requested metrics are present and 2 when one is missing.
 - Usability is 5 when the exact source range is supplied and 2 when it is missing or incorrect.
 - The Review Desk flags a case for revision when any score is 2 or lower. The rubric checks structured fields. A human reviewer reads the memo and verifies the reasoning and usability of the suggested correction.
