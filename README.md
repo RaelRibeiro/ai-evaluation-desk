@@ -6,6 +6,8 @@ TypeScript · Fastify · SQLite · Python · Excel · Word
 
 [Inventory Variance Evaluation](case-studies/inventory) shows three reproducible AI evaluation scenarios, a tested Python reference, and evidence exported to Excel, Word and PowerPoint.
 
+![AI Evaluation Desk demo showing review scores and the generated CSV](docs/preview.webp)
+
 ## Run the demo
 
 ```sh
