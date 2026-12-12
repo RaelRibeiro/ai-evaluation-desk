@@ -4,6 +4,8 @@ A review workflow for cases where a score needs evidence. Reviewers rate an arti
 
 TypeScript · Fastify · SQLite · Python · Excel · Word
 
+[Inventory Variance Evaluation](case-studies/inventory) shows three reproducible AI evaluation scenarios, a tested Python reference, and evidence exported to Excel, Word and PowerPoint.
+
 ## Run the demo
 
 ```sh

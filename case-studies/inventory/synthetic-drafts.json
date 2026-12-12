@@ -1,0 +1,16 @@
+{
+  "origin": "intentionally flawed synthetic examples",
+  "claims": {
+    "filter-variance": {
+      "source": "Inventory!A2:D2",
+      "values": {"variance_units": -24, "variance_percent": -25.00}
+    },
+    "zero-baseline": {
+      "values": {"variance_units": 10, "variance_percent": 100.00}
+    },
+    "all-warehouses": {
+      "source": "Inventory!A2:D5",
+      "values": {"expected_units": 300, "counted_units": 276, "variance_units": -24, "variance_percent": -8.00}
+    }
+  }
+}

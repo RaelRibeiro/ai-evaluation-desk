@@ -1,0 +1,5 @@
+warehouse,sku,expected,counted
+North,FILTER-01,120,96
+South,FILTER-01,80,88
+North,VALVE-02,0,10
+South,SEAL-03,100,92

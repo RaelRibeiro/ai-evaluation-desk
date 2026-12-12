@@ -19,3 +19,9 @@ jobs:
       - run: npm run sample
       - run: python -m pip install -r requirements-office.txt
       - run: python office_report.py review-sample.csv --out reports
+      - run: |
+          python -m unittest discover -s case-studies/inventory -p 'test_*.py'
+          python case-studies/inventory/evaluate.py --out reports/inventory-reviews.json
+          node case-studies/inventory/record-reviews.mjs reports/inventory-reviews.json reports/inventory-reviews.csv
+          python office_report.py reports/inventory-reviews.csv --out reports/inventory
+          python case-studies/inventory/build_artifacts.py --out reports/inventory

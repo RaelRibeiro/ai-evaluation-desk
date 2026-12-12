@@ -1,0 +1,41 @@
+{
+  "origin": "intentionally flawed synthetic examples",
+  "reviews": [
+    {
+      "artifact": "Inventory case: filter-variance",
+      "accuracy": 2,
+      "completeness": 5,
+      "usability": 5,
+      "feedback": "Divide the signed difference by expected units. Cite the North FILTER-01 row.",
+      "evidence": {
+        "source": "Inventory!A2:D2",
+        "expected": "variance_units=-24, variance_percent=-20.00",
+        "observed": "variance_units=-24, variance_percent=-25.00; cited range: Inventory!A2:D2"
+      }
+    },
+    {
+      "artifact": "Inventory case: zero-baseline",
+      "accuracy": 2,
+      "completeness": 5,
+      "usability": 2,
+      "feedback": "Report the ten extra units. Mark the percentage as not applicable when expected units are zero.",
+      "evidence": {
+        "source": "Inventory!A4:D4",
+        "expected": "variance_units=10, variance_percent=N/A",
+        "observed": "variance_units=10, variance_percent=100.00; cited range: not provided"
+      }
+    },
+    {
+      "artifact": "Inventory case: all-warehouses",
+      "accuracy": 2,
+      "completeness": 5,
+      "usability": 5,
+      "feedback": "Include all inventory rows, including the item with a zero baseline. Divide the net difference by the total expected count.",
+      "evidence": {
+        "source": "Inventory!A2:D5",
+        "expected": "expected_units=300, counted_units=286, variance_units=-14, variance_percent=-4.67",
+        "observed": "expected_units=300, counted_units=276, variance_units=-24, variance_percent=-8.00; cited range: Inventory!A2:D5"
+      }
+    }
+  ]
+}
