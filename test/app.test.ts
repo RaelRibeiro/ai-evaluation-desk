@@ -5,6 +5,23 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { createApp } from '../src/app.js';
 
+test('compares identical task sets and handles models with no correct answers', async () => {
+  const app = createApp();
+  try {
+    const a = {model:'a',task:'001',costMicros:100,correct:true};
+    const b = {...a,model:'b',correct:false};
+    const compare = (samples: typeof a[]) => app.inject({method:'POST',url:'/comparisons',payload:{samples}});
+    const result = await compare([a,b]);
+    assert.equal(result.statusCode,200);
+    assert.equal(result.json()[0].accuracy,1);
+    assert.equal(result.json()[1].costPerCorrectMicros,null);
+    assert.equal((await compare([a,a,b])).statusCode,400);
+    assert.equal((await compare([a,{...b,task:'002'}])).statusCode,400);
+  } finally {
+    await app.close();
+  }
+});
+
 const sample = {
   artifact: 'Draft report', accuracy: 2, completeness: 4, usability: 5,
   feedback: 'Cross-check the totals against the input records.',

@@ -8,6 +8,21 @@ TypeScript · Fastify · SQLite · Python · Excel · Word
 
 ![AI Evaluation Desk demo showing review scores and the generated CSV](docs/preview.webp)
 
+## Compare two models on the same tasks
+
+```mermaid
+flowchart LR
+ A[Human labels and costs] --> B[Validate paired tasks] --> C[Accuracy and cost per correct answer]
+```
+
+POST /comparisons accepts a JSON body such as:
+
+```json
+{"samples":[{"model":"A","task":"case-1","correct":true,"costMicros":100},{"model":"B","task":"case-1","correct":false,"costMicros":75}]}
+```
+
+Duplicate pairs or different task sets return 400. Zero correct responses yield null cost per correct answer. The caller supplies measured costs in millionths of a single currency. Labels come from the evaluator. The endpoint processes at most 5,000 samples per comparison. The [local benchmark](benchmarks/local.json) covers the empty summary route, independently of model quality. Reproduce with `python benchmarks/http_load.py --port 3100`.
+
 ## Run the demo
 
 ```sh
